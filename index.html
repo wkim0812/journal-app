@@ -1,0 +1,582 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Channel You</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="bg-bubbles" aria-hidden="true">
+ <span class="bubble b1"></span>
+ <span class="bubble b2"></span>
+ <span class="bubble b3"></span>
+ <span class="bubble b4"></span>
+ <span class="bubble b5"></span>
+ <span class="bubble b6"></span>
+ <span class="bubble b7"></span>
+ <span class="bubble b8"></span>
+</div>
+
+<div class="starfield" aria-hidden="true">
+ <span class="twinkle-star" style="top:6%; left:10%; animation-delay:0s;"></span>
+ <span class="twinkle-star" style="top:14%; left:85%; animation-delay:0.5s;"></span>
+ <span class="twinkle-star" style="top:22%; left:45%; animation-delay:1s;"></span>
+ <span class="twinkle-star" style="top:35%; left:70%; animation-delay:1.4s;"></span>
+ <span class="twinkle-star" style="top:48%; left:20%; animation-delay:0.3s;"></span>
+ <span class="twinkle-star" style="top:60%; left:90%; animation-delay:1.7s;"></span>
+ <span class="twinkle-star" style="top:72%; left:55%; animation-delay:0.8s;"></span>
+ <span class="twinkle-star" style="top:85%; left:15%; animation-delay:1.2s;"></span>
+ <span class="twinkle-star" style="top:90%; left:75%; animation-delay:0.6s;"></span>
+ <span class="twinkle-star" style="top:5%; left:60%; animation-delay:1.9s;"></span>
+</div>
+
+<!-- LANGUAGE SPLASH SCREEN -->
+<div id="langSplashScreen" class="lang-splash-screen">
+ <div class="solar-system" aria-hidden="true">
+ <div class="sun"></div>
+ <div class="orbit orbit-1"><div class="planet planet-1"></div></div>
+ <div class="orbit orbit-2"><div class="planet planet-2"></div></div>
+ <div class="orbit orbit-3"><div class="planet planet-3"></div></div>
+ <span class="twinkle-star" style="top:8%; left:12%; animation-delay:0s;"></span>
+ <span class="twinkle-star" style="top:15%; left:80%; animation-delay:0.6s;"></span>
+ <span class="twinkle-star" style="top:25%; left:30%; animation-delay:1.1s;"></span>
+ <span class="twinkle-star" style="top:60%; left:90%; animation-delay:0.3s;"></span>
+ <span class="twinkle-star" style="top:80%; left:8%; animation-delay:1.6s;"></span>
+ <span class="twinkle-star" style="top:88%; left:65%; animation-delay:0.9s;"></span>
+ <span class="twinkle-star" style="top:40%; left:5%; animation-delay:1.3s;"></span>
+ <span class="twinkle-star" style="top:10%; left:50%; animation-delay:1.9s;"></span>
+ <span class="twinkle-star" style="top:70%; left:40%; animation-delay:0.4s;"></span>
+ <span class="twinkle-star" style="top:50%; left:95%; animation-delay:1.4s;"></span>
+ </div>
+ <div class="lang-splash-inner">
+ <h1 class="lang-splash-title">Choose Your Language</h1>
+ <p class="lang-splash-subtitle">Elige tu idioma · Выберите язык · Choisissez votre langue · 언어를 선택하세요 · 言語を選択してください · Escolha o seu idioma</p>
+ <div id="langSplashGrid" class="lang-splash-grid"></div>
+ </div>
+</div>
+
+<!-- HOME / LANDING SCREEN -->
+<div id="homeScreen" class="home-screen hidden">
+ <div class="home-mode-toggle">
+ <button type="button" id="homeReadAloudBtn" class="home-mode-btn" data-i18n="readAloudBtn" aria-label="Read this screen aloud, for blind or low-vision users">Read Aloud</button>
+ <button type="button" id="homeMusicToggleBtn" class="home-mode-btn" data-i18n="musicOffBtn" aria-label="Toggle ambient music">Music</button>
+ <button type="button" id="homeLightModeBtn" class="home-mode-btn" aria-label="Light mode"><span class="header-icon" aria-hidden="true">&#x2600;&#xFE0F;</span><span data-i18n="lightModeBtn">Light</span></button>
+ <button type="button" id="homeDarkModeBtn" class="home-mode-btn" aria-label="Dark mode"><span class="header-icon" aria-hidden="true">&#x1F319;</span><span data-i18n="darkModeBtn">Dark</span></button>
+ </div>
+ <div class="home-panel home-panel-dark">
+ <div class="home-panel-inner">
+ <h1 class="home-title"><img src="logo.svg" alt="" class="app-logo" /><span data-i18n="appTitle">Channel You</span></h1>
+ <p class="home-tagline" data-i18n="homeTaglineDark">Track your moods. Reflect on your days. Navigate your universe at your own pace.</p>
+ <button id="homeSignUpBtn" type="button" class="home-btn home-btn-light" data-i18n="signUpBtn">Sign Up</button>
+ </div>
+ </div>
+ <div class="home-panel home-panel-light">
+ <div class="home-panel-inner">
+ <h1 class="home-title"><img src="logo.svg" alt="" class="app-logo" /><span data-i18n="appTitle">Channel You</span></h1>
+ <p class="home-tagline" data-i18n="homeTaglineLight">Already journaling with us? Welcome back.</p>
+ <button id="homeLogInBtn" type="button" class="home-btn home-btn-dark" data-i18n="logInBtn">Log In</button>
+ </div>
+ </div>
+ <button id="homeGuestBtn" type="button" class="home-guest-link" data-i18n="continueAsGuest">Continue as Guest</button>
+</div>
+
+<div id="appShell" class="hidden">
+<header class="app-header">
+ <div class="header-top">
+
+ <h1><img src="logo.svg" alt="" class="app-logo" /><span data-i18n="appTitle">Channel You</span></h1>
+
+ <div class="header-actions">
+ <button id="readAloudBtn" type="button" class="auth-btn outline" data-i18n="readAloudBtn" aria-label="Read this screen aloud, for blind or low-vision users">Read Aloud</button>
+ <div id="authButtons" class="auth-buttons">
+ <button id="signUpBtn" class="auth-btn" type="button" data-i18n="signUpBtn">Sign Up</button>
+ <button id="logInBtn" class="auth-btn outline" type="button" data-i18n="logInBtn">Log In</button>
+ </div>
+ <div id="userBadge" class="user-badge hidden">
+ <span id="welcomeText"></span>
+ <button id="logOutBtn" class="auth-btn outline" type="button" data-i18n="logOutBtn">Log Out</button>
+ <button id="profileBtn" type="button" class="profile-btn" aria-label="My profile" title="My profile">&#x1F464;</button>
+ </div>
+ </div>
+ </div>
+ <nav class="tabs">
+ <button class="tab-btn active" data-tab="dashboard"><span class="tab-icon" aria-hidden="true">&#x1F4CA;</span><span data-i18n="tabDashboard">Dashboard</span></button>
+ <button class="tab-btn" data-tab="entry"><span class="tab-icon" aria-hidden="true">&#x270D;&#xFE0F;</span><span data-i18n="tabWrite">Write</span></button>
+ <button class="tab-btn" data-tab="history"><span class="tab-icon" aria-hidden="true">&#x1F4D6;</span><span data-i18n="tabHistory">History &amp; Reflection</span></button>
+ <button class="tab-btn" data-tab="motivation"><span class="tab-icon" aria-hidden="true">&#x1F31F;</span><span data-i18n="tabMotivation">Motivation</span></button>
+ <button class="tab-btn" data-tab="insight"><span class="tab-icon" aria-hidden="true">&#x1F9ED;</span><span data-i18n="tabInsight">Insight</span></button>
+ <button class="tab-btn" data-tab="settings"><span class="tab-icon" aria-hidden="true">&#x2699;&#xFE0F;</span><span data-i18n="tabSettings">Settings</span></button>
+ </nav>
+</header>
+
+<main>
+ <!-- DASHBOARD TAB -->
+ <section id="tab-dashboard" class="tab-panel active">
+ <div class="card dashboard-welcome">
+ <div class="dashboard-welcome-row">
+ <div>
+ <h2 id="dashboardWelcome"><span class="header-icon" aria-hidden="true">&#x1F44B;</span><span data-i18n="dashboardWelcome">Welcome back</span></h2>
+ <p class="muted" data-i18n="dashboardSubtitle">A quick look at your journaling, and a cosmic little space to write.</p>
+ </div>
+ <button type="button" id="dashMusicToggleBtn" class="music-toggle-btn" data-i18n="musicOffBtn" aria-label="Toggle ambient music">Music</button>
+ </div>
+ </div>
+
+ <div class="dashboard-stats-grid">
+ <div class="card stat-card">
+ <span class="stat-value" id="statTotalEntries">0</span>
+ <span class="stat-label" data-i18n="statTotalEntries">Total Entries</span>
+ </div>
+ <div class="card stat-card">
+ <span class="stat-value" id="statStreak">0</span>
+ <span class="stat-label" data-i18n="statStreak">Day Streak</span>
+ </div>
+ <div class="card stat-card">
+ <span class="stat-value" id="statTopEmotion">—</span>
+ <span class="stat-label" data-i18n="statTopEmotion">Top Emotion</span>
+ </div>
+ </div>
+
+ <div class="card progress-card">
+ <h2><span class="header-icon" aria-hidden="true">&#x2705;</span><span data-i18n="progressTitle">Today's Progress</span></h2>
+ <p id="progressSummary">Loading...</p>
+ <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+ </div>
+
+ <div class="card guest-counter-card hidden">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F513;</span><span data-i18n="guestCounterTitle">Free Entries</span></h2>
+ <p class="guest-counter-summary"></p>
+ <div class="progress-bar"><div class="progress-fill guest-counter-fill"></div></div>
+ </div>
+
+ <div class="card entry-card">
+ <h2><span class="header-icon" aria-hidden="true">&#x26A1;</span><span data-i18n="quickEntryTitle">Quick Entry</span></h2>
+ <p class="muted time-frame-hint"></p>
+ <div class="entry-frame">
+ <textarea id="dashEntryText" data-i18n-placeholder="entryPlaceholder" placeholder="How are you feeling? What happened today?" rows="6"></textarea>
+ </div>
+ <button id="dashSubmitEntry" class="primary-btn" data-i18n="saveEntryBtn">Save Entry</button>
+ </div>
+
+ <div id="dashResultCard" class="card hidden">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4AD;</span><span data-i18n="reflectionTitle">Reflection on this entry</span></h2>
+ <p><span data-i18n="predominantLabel">Predominant emotion detected:</span> <strong id="dashResultEmotion"></strong></p>
+ <div id="dashResultStrategies"></div>
+ </div>
+ </section>
+
+ <!-- WRITE TAB -->
+ <section id="tab-entry" class="tab-panel">
+ <div class="card guest-counter-card hidden">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F513;</span><span data-i18n="guestCounterTitle">Free Entries</span></h2>
+ <p class="guest-counter-summary"></p>
+ <div class="progress-bar"><div class="progress-fill guest-counter-fill"></div></div>
+ </div>
+
+ <div class="card entry-card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4DD;</span><span data-i18n="newEntryTitle">New Entry</span></h2>
+ <p class="muted time-frame-hint"></p>
+ <p class="muted" data-i18n="entryAiDesc">Write about your day in any sections that apply. An AI assistant will read your words and reflect them back to you.</p>
+
+ <div class="entry-section">
+ <label for="entryMorningText" data-i18n="entryMorningLabel">Morning</label>
+ <textarea id="entryMorningText" rows="4" data-i18n-placeholder="entryMorningPlaceholder" placeholder="How did your morning go?"></textarea>
+ </div>
+ <div class="entry-section">
+ <label for="entryAfternoonText" data-i18n="entryAfternoonLabel">Afternoon</label>
+ <textarea id="entryAfternoonText" rows="4" data-i18n-placeholder="entryAfternoonPlaceholder" placeholder="How was your afternoon?"></textarea>
+ </div>
+ <div class="entry-section">
+ <label for="entryNightText" data-i18n="entryNightLabel">Night</label>
+ <textarea id="entryNightText" rows="4" data-i18n-placeholder="entryNightPlaceholder" placeholder="How did the night wind down?"></textarea>
+ </div>
+
+ <button id="submitEntry" type="button" class="primary-btn" data-i18n="generateReflectionBtn">Generate Reflection</button>
+ <p id="entryAiError" class="dialog-error hidden"></p>
+ <p id="entryAiLoading" class="muted hidden" data-i18n="aiLoadingMsg">Reflecting on your day…</p>
+ </div>
+
+ <div id="resultCard" class="card hidden">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4AD;</span><span data-i18n="reflectionTitle">Reflection on this entry</span></h2>
+ <div id="resultSections"></div>
+ <p><span data-i18n="predominantLabel">Predominant emotion detected:</span> <strong id="resultEmotion"></strong></p>
+ <div id="resultStrategies"></div>
+ <div id="resultResources" class="ai-resources hidden">
+ <h3><span class="header-icon" aria-hidden="true">&#x1F198;</span><span data-i18n="aiResourcesTitle">Resources that might help</span></h3>
+ <p class="muted" data-i18n="aiResourcesDisclaimer">AI-suggested, not a substitute for professional support.</p>
+ <div id="resultResourcesList"></div>
+ </div>
+ </div>
+ </section>
+
+ <!-- HISTORY TAB -->
+ <section id="tab-history" class="tab-panel">
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F50D;</span><span data-i18n="filterTitle">Filter</span></h2>
+ <label for="filterTimeFrame" data-i18n="timeOfDayLabel">Time of day:</label>
+ <select id="filterTimeFrame">
+ <option value="all" data-i18n="timeAll">All</option>
+ <option value="Morning" data-i18n="timeMorning">Morning</option>
+ <option value="Afternoon" data-i18n="timeAfternoon">Afternoon</option>
+ <option value="Evening" data-i18n="timeEvening">Evening</option>
+ <option value="Night" data-i18n="timeNight">Night</option>
+ <option value="Day" data-i18n="timeDay">Full Day</option>
+ </select>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4C8;</span><span data-i18n="emotionTrendTitle">Emotion Trend</span></h2>
+ <div id="emotionTrend" class="trend-chart"></div>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4DA;</span><span data-i18n="emotionLibraryTitle">Emotion Library</span></h2>
+ <p class="muted" data-i18n="emotionLibraryDesc">Browse your past entries grouped by the emotion detected in them.</p>
+ <div id="emotionLibraryButtons" class="emotion-library-buttons"></div>
+ <div id="emotionLibraryResults"></div>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F5C2;&#xFE0F;</span><span data-i18n="allEntriesTitle">All Entries</span></h2>
+ <div id="entryList"></div>
+ </div>
+ </section>
+
+ <!-- MOTIVATION TAB -->
+ <section id="tab-motivation" class="tab-panel">
+ <div class="card motivation-quote-card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4AC;</span><span data-i18n="motivationQuoteTitle">Daily Motivation</span></h2>
+ <p id="motivationQuoteText" class="motivation-quote-text"></p>
+ <p id="motivationQuoteAuthor" class="motivation-quote-author"></p>
+ <button type="button" id="newQuoteBtn" class="secondary-btn" data-i18n="newQuoteBtn">New Quote</button>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4A1;</span><span data-i18n="motivationTipsTitle">Helpful Tips</span></h2>
+ <ul id="motivationTipsList" class="motivation-tips-list"></ul>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F331;</span><span data-i18n="motivationResourcesTitle">Keep Growing</span></h2>
+ <p class="muted" data-i18n="motivationResourcesDesc">A few gentle ideas for building momentum, whenever you need a nudge.</p>
+ <ul id="motivationResourcesList" class="motivation-tips-list"></ul>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x2764;&#xFE0F;</span><span data-i18n="motivationLibraryTitle">My Library</span></h2>
+ <p class="muted" data-i18n="motivationLibraryDesc">Resources you've favorited from your AI reflections.</p>
+ <div id="motivationLibraryList"></div>
+ </div>
+ </section>
+
+
+ <!-- INSIGHT TAB: open-ended decision/stress-response scenarios -->
+ <section id="tab-insight" class="tab-panel">
+ <div id="insightIntroCard" class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F9ED;</span><span data-i18n="insightTitle">Decision Insight</span></h2>
+ <p class="muted" data-i18n="insightIntro">
+ Answer a series of open-ended scenarios about job, family, school, friends, and marriage — however you'd genuinely
+ respond. When you're done, you'll get a reflective summary of the emotional tone in your answers. This isn't a
+ clinical personality test, just a mirror for self-reflection.
+ </p>
+ <button type="button" id="startInsightBtn" class="primary-btn" data-i18n="startInsightBtn">Start</button>
+ </div>
+
+ <div id="insightQuizCard" class="card hidden">
+ <p class="muted" id="insightProgress"></p>
+ <h2 id="insightCategory" class="insight-category"></h2>
+ <p id="insightScenarioText" class="insight-scenario-text"></p>
+ <textarea id="insightResponseInput" rows="5" data-i18n-placeholder="insightResponsePlaceholder" placeholder="How would you respond?"></textarea>
+ <button type="button" id="insightNextBtn" class="primary-btn" data-i18n="nextBtn">Next</button>
+ </div>
+
+ <div id="insightSummaryCard" class="card hidden">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4CB;</span><span data-i18n="insightSummaryTitle">Your Summary</span></h2>
+ <div id="insightSummaryContent"></div>
+ <button type="button" id="retakeInsightBtn" class="secondary-btn" data-i18n="retakeInsightBtn">Retake</button>
+ </div>
+ </section>
+
+ <!-- SETTINGS TAB -->
+ <section id="tab-settings" class="tab-panel">
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x23F0;</span><span data-i18n="prefTimeFrameTitle">Preferred Time Frame(s)</span></h2>
+ <p class="muted" data-i18n="prefTimeFrameDesc">Choose when during the day you'd like to be prompted to journal.</p>
+ <label><input type="checkbox" value="Morning" class="timeFrameOpt" /> <span data-i18n="timeMorning">Morning</span> (5am–12pm)</label>
+ <label><input type="checkbox" value="Afternoon" class="timeFrameOpt" /> <span data-i18n="timeAfternoon">Afternoon</span> (12pm–5pm)</label>
+ <label><input type="checkbox" value="Evening" class="timeFrameOpt" /> <span data-i18n="timeEvening">Evening</span> (5pm–9pm)</label>
+ <label><input type="checkbox" value="Night" class="timeFrameOpt" /> <span data-i18n="timeNight">Night</span> (9pm–5am)</label>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F501;</span><span data-i18n="writingFreqTitle">Writing Frequency</span></h2>
+ <p class="muted" data-i18n="writingFreqDesc">How many entries would you like to write?</p>
+ <div class="freq-row">
+ <input type="number" id="freqCount" min="1" max="20" value="1" />
+ <select id="freqPeriod">
+ <option value="day" data-i18n="perDay">per day</option>
+ <option value="week" data-i18n="perWeek">per week</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4C5;</span><span data-i18n="calendarCardTitle">Journal Calendar</span></h2>
+ <p class="muted" data-i18n="calendarCardDesc">Pick specific days throughout the year you want to dedicate to journaling.</p>
+ <button id="openCalendarBtn" type="button" class="secondary-btn" data-i18n="calendarBtn">Select Journal Days</button>
+ </div>
+
+ <div class="card">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F916;</span><span data-i18n="aiSettingsTitle">AI Reflections</span></h2>
+ <p class="muted" data-i18n="aiSettingsDesc">Add your own Google Gemini API key to enable AI-generated daily summaries and resource suggestions. Your key is stored only in this browser, never sent anywhere but Google's API.</p>
+ <label><span data-i18n="lblGeminiKey">Gemini API Key</span>
+ <input type="password" id="geminiApiKey" autocomplete="off" data-i18n-placeholder="geminiKeyPlaceholder" placeholder="Paste your API key" />
+ </label>
+ <button type="button" id="saveGeminiKeyBtn" class="secondary-btn" data-i18n="saveKeyBtn">Save Key</button>
+ <p id="geminiKeySaved" class="muted hidden" data-i18n="keySavedMsg">API key saved.</p>
+ </div>
+
+ <button id="saveSettings" class="primary-btn" data-i18n="saveSettingsBtn">Save Settings</button>
+ <p id="settingsSaved" class="muted hidden" data-i18n="settingsSavedMsg">Settings saved.</p>
+ </section>
+</main>
+
+<footer class="app-footer">
+ <span class="clock-dot"></span>
+ <span id="liveClock">--:--:--</span>
+ <span id="liveDate" class="muted"></span>
+</footer>
+
+<button id="calendarFab" type="button" class="calendar-fab" aria-label="Open journal calendar" title="Journal calendar">&#x1F4C5;</button>
+<button id="searchFab" type="button" class="calendar-fab search-fab" aria-label="Search journal entries" title="Search entries">&#x1F50D;</button>
+<button id="langSettingsFab" type="button" class="calendar-fab lang-settings-fab" aria-label="Change language" title="Change language">&#x1F310;</button>
+</div>
+
+<!-- SIGN UP DIALOG -->
+<dialog id="signupDialog" class="app-dialog">
+ <form id="signupForm">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4DD;</span><span data-i18n="signupTitle">Create your account</span></h2>
+ <p class="dialog-error hidden" id="signupError"></p>
+
+ <label><span data-i18n="lblUsername">Username</span>
+ <input type="text" id="suUsername" autocomplete="username" required />
+ </label>
+ <label><span data-i18n="lblPassword">Password</span>
+ <input type="password" id="suPassword" autocomplete="new-password" required minlength="4" />
+ </label>
+ <label><span data-i18n="lblConfirmPassword">Confirm Password</span>
+ <input type="password" id="suConfirmPassword" autocomplete="new-password" required minlength="4" />
+ </label>
+ <label><span data-i18n="lblAge">Age</span>
+ <input type="number" id="suAge" min="1" max="120" required />
+ </label>
+ <p class="muted" id="ageStatusPreview"></p>
+
+ <label><span data-i18n="lblGender">Gender</span> <span class="muted" data-i18n="optionalTag">(optional)</span>
+ <select id="suGender">
+ <option value="" data-i18n="genderPreferNot">Prefer not to say</option>
+ <option value="Female" data-i18n="genderFemale">Female</option>
+ <option value="Male" data-i18n="genderMale">Male</option>
+ <option value="Non-binary" data-i18n="genderNonBinary">Non-binary</option>
+ </select>
+ </label>
+ <label><span data-i18n="lblLocation">Location</span> <span class="muted" data-i18n="optionalTag">(optional)</span>
+ <input type="text" id="suLocation" data-i18n-placeholder="locationPlaceholder" placeholder="City, Country" />
+ </label>
+
+ <fieldset class="interests-fieldset">
+ <legend data-i18n="interestsLegend">Natural interests</legend>
+ <div class="interest-grid">
+ <label><input type="checkbox" value="Reading" class="suInterest" /> <span data-i18n="interestReading">Reading</span></label>
+ <label><input type="checkbox" value="Sports" class="suInterest" /> <span data-i18n="interestSports">Sports</span></label>
+ <label><input type="checkbox" value="Music" class="suInterest" /> <span data-i18n="interestMusic">Music</span></label>
+ <label><input type="checkbox" value="Art" class="suInterest" /> <span data-i18n="interestArt">Art</span></label>
+ <label><input type="checkbox" value="Travel" class="suInterest" /> <span data-i18n="interestTravel">Travel</span></label>
+ <label><input type="checkbox" value="Cooking" class="suInterest" /> <span data-i18n="interestCooking">Cooking</span></label>
+ <label><input type="checkbox" value="Gaming" class="suInterest" /> <span data-i18n="interestGaming">Gaming</span></label>
+ <label><input type="checkbox" value="Nature" class="suInterest" /> <span data-i18n="interestNature">Nature</span></label>
+ <label><input type="checkbox" value="Technology" class="suInterest" /> <span data-i18n="interestTechnology">Technology</span></label>
+ <label><input type="checkbox" value="Fitness" class="suInterest" /> <span data-i18n="interestFitness">Fitness</span></label>
+ <label><input type="checkbox" value="Writing" class="suInterest" /> <span data-i18n="interestWriting">Writing</span></label>
+ <label><input type="checkbox" value="Movies/TV" class="suInterest" /> <span data-i18n="interestMovies">Movies/TV</span></label>
+ </div>
+ </fieldset>
+
+ <div class="dialog-actions">
+ <button type="button" id="signupCancel" class="secondary-btn" data-i18n="cancelBtn">Cancel</button>
+ <button type="submit" id="signupSubmit" class="primary-btn" data-i18n="createAccountBtn">Create Account</button>
+ </div>
+ </form>
+</dialog>
+
+<!-- LOG IN DIALOG -->
+<dialog id="loginDialog" class="app-dialog">
+ <form id="loginForm">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F511;</span><span data-i18n="loginTitle">Log in</span></h2>
+ <p class="dialog-error hidden" id="loginError"></p>
+ <label><span data-i18n="lblUsername">Username</span>
+ <input type="text" id="liUsername" autocomplete="username" required />
+ </label>
+ <label><span data-i18n="lblPassword">Password</span>
+ <input type="password" id="liPassword" autocomplete="current-password" required />
+ </label>
+ <div class="dialog-actions">
+ <button type="button" id="loginCancel" class="secondary-btn" data-i18n="cancelBtn">Cancel</button>
+ <button type="submit" id="loginSubmit" class="primary-btn" data-i18n="continueBtn">Continue</button>
+ </div>
+ </form>
+</dialog>
+
+<!-- 2FA DIALOG -->
+<dialog id="twoFADialog" class="app-dialog tfa-dialog">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F510;</span><span data-i18n="tfaTitle">Verify it's you</span></h2>
+ <p class="muted" data-i18n="tfaCodeInstructions">Type the code shown below exactly as it appears.</p>
+ <div id="tfaCodeDisplay" class="tfa-code-display"></div>
+ <input type="text" id="tfaCodeInput" class="tfa-code-input" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="tfaCodePlaceholder" placeholder="Type the code here" />
+ <p id="tfaError" class="dialog-error hidden" data-i18n="tfaErrorMsg">Not quite — here's a new code. Try again.</p>
+ <div class="dialog-actions">
+ <button type="button" id="tfaCancel" class="secondary-btn" data-i18n="cancelBtn">Cancel</button>
+ <button type="button" id="tfaVerifyBtn" class="primary-btn" data-i18n="tfaVerifyBtn">Verify</button>
+ <button type="button" id="tfaContinueBtn" class="success-btn hidden" data-i18n="tfaVerifiedBtn">Verified — Continue</button>
+ </div>
+</dialog>
+
+<!-- CALENDAR DIALOG -->
+<dialog id="calendarDialog" class="app-dialog calendar-dialog">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F5D3;&#xFE0F;</span><span data-i18n="calendarDialogTitle">Plan Your Journal Days</span></h2>
+ <p class="muted" data-i18n="calendarDialogDesc">Click any day to mark it as a day you'd like to dedicate to journaling. Click again to unmark.</p>
+ <div class="calendar-nav">
+ <button type="button" id="calPrevBtn" class="secondary-btn" aria-label="Previous month">‹</button>
+ <span id="calMonthYear" class="calendar-month-year"></span>
+ <button type="button" id="calNextBtn" class="secondary-btn" aria-label="Next month">›</button>
+ </div>
+ <div id="calWeekdays" class="calendar-weekdays"></div>
+ <div id="calGrid" class="calendar-grid"></div>
+ <p id="calPlannedSummary" class="muted"></p>
+ <div class="dialog-actions">
+ <button type="button" id="calCloseBtn" class="primary-btn" data-i18n="closeBtn">Close</button>
+ </div>
+</dialog>
+
+<!-- MONTHLY PLAN POPUP -->
+<dialog id="monthlyPlanDialog" class="app-dialog">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F5D3;&#xFE0F;</span><span data-i18n="monthlyPlanTitle">Your Monthly Journaling Plan</span></h2>
+ <p id="monthlyPlanIntroText" class="muted"></p>
+ <div class="dialog-actions">
+ <button type="button" id="monthlyPlanChooseBtn" class="secondary-btn" data-i18n="monthlyPlanCta">Choose My Days</button>
+ <button type="button" id="monthlyPlanCloseBtn" class="primary-btn" data-i18n="gotItBtn">Got it</button>
+ </div>
+</dialog>
+
+<!-- SEARCH DIALOG -->
+<dialog id="searchDialog" class="app-dialog search-dialog">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F50D;</span><span data-i18n="searchDialogTitle">Search Your Entries</span></h2>
+ <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search by keyword..." />
+ <div id="searchResults" class="search-results"></div>
+ <div class="dialog-actions">
+ <button type="button" id="searchCloseBtn" class="primary-btn" data-i18n="closeBtn">Close</button>
+ </div>
+</dialog>
+
+<!-- GUEST ENTRY LIMIT DIALOG -->
+<dialog id="guestLimitDialog" class="app-dialog">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4BE;</span><span data-i18n="guestLimitTitle">Save Your Progress</span></h2>
+ <p class="muted" data-i18n="guestLimitMessage">
+ You've reached the 10-entry limit for guests. Create an account or log in to keep saving your reflections.
+ </p>
+ <div class="dialog-actions">
+ <button type="button" id="guestLimitNotNowBtn" class="secondary-btn" data-i18n="notNowBtn">Not Now</button>
+ <button type="button" id="guestLimitLogInBtn" class="secondary-btn" data-i18n="logInBtn">Log In</button>
+ <button type="button" id="guestLimitSignUpBtn" class="primary-btn" data-i18n="signUpBtn">Sign Up</button>
+ </div>
+</dialog>
+
+
+<!-- ENTRIES RESET CONFIRMATION -->
+<dialog id="resetConfirmDialog" class="app-dialog">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F504;</span><span data-i18n="resetConfirmTitle">Fresh Start</span></h2>
+ <p class="muted" data-i18n="resetConfirmMessage">
+ This journal has a new look. Would you like to clear entries written before this update, or keep them?
+ </p>
+ <div class="dialog-actions">
+ <button type="button" id="resetConfirmKeepBtn" class="secondary-btn" data-i18n="resetConfirmKeepBtn">Keep My Entries</button>
+ <button type="button" id="resetConfirmClearBtn" class="primary-btn" data-i18n="resetConfirmClearBtn">Clear Entries</button>
+ </div>
+</dialog>
+
+<!-- WELLNESS SURVEY (shown once, right after signing up) -->
+<dialog id="surveyDialog" class="app-dialog survey-dialog">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F4CB;</span><span data-i18n="surveyTitle">A Few Quick Questions</span></h2>
+ <p class="muted" data-i18n="surveyDisclaimer">
+ This isn't a clinical assessment, and your answers stay private on this device. They just help tailor the app to you.
+ If you're in crisis, please reach out to a mental health professional or local emergency services.
+ </p>
+ <div id="surveyQuestions" class="survey-questions"></div>
+ <p id="surveyHint" class="dialog-error hidden" data-i18n="surveyHint">Please answer every question before continuing.</p>
+ <div class="dialog-actions">
+ <button type="button" id="surveyCompleteBtn" class="success-btn hidden" data-i18n="surveyCompleteBtn">Complete</button>
+ </div>
+</dialog>
+
+<!-- PROFILE DIALOG -->
+<dialog id="profileDialog" class="app-dialog profile-dialog">
+ <h2><span class="header-icon" aria-hidden="true">&#x1F464;</span><span data-i18n="profileTitle">My Profile</span></h2>
+
+ <div class="profile-section">
+ <p class="profile-label" data-i18n="profilePictureLabel">Profile Picture</p>
+ <div id="profileAvatarPreview" class="profile-avatar-preview"></div>
+ <div id="avatarPresetRow" class="avatar-preset-row"></div>
+ <input type="file" id="avatarUploadInput" accept="image/*" class="hidden" />
+ <button type="button" id="avatarUploadBtn" class="secondary-btn" data-i18n="uploadPhotoBtn">Upload Photo</button>
+ <p id="avatarError" class="dialog-error hidden"></p>
+ </div>
+
+ <div class="profile-section">
+ <p class="profile-label" data-i18n="profileUsernameLabel">Username</p>
+ <p id="profileUsername" class="profile-value"></p>
+ </div>
+
+ <div class="profile-section">
+ <p class="profile-label" data-i18n="profileSurveyTitle">Survey Results</p>
+ <div id="profileSurveyResults"></div>
+ </div>
+
+ <div class="profile-section">
+ <p class="profile-label" data-i18n="profilePasswordTitle">Password</p>
+ <p class="profile-value" id="profilePasswordMasked">••••••••</p>
+ <button type="button" id="changePasswordToggleBtn" class="secondary-btn" data-i18n="changePasswordBtn">Change Password</button>
+
+ <form id="changePasswordForm" class="hidden">
+ <p class="dialog-error hidden" id="changePasswordError"></p>
+ <p class="muted hidden" id="changePasswordSuccess" data-i18n="passwordChangedMsg">Password updated.</p>
+ <label><span data-i18n="currentPasswordLabel">Current Password</span>
+ <input type="password" id="cpCurrentPassword" autocomplete="current-password" />
+ </label>
+ <label><span data-i18n="newPasswordLabel">New Password</span>
+ <input type="password" id="cpNewPassword" autocomplete="new-password" minlength="4" />
+ </label>
+ <label><span data-i18n="confirmNewPasswordLabel">Confirm New Password</span>
+ <input type="password" id="cpConfirmNewPassword" autocomplete="new-password" minlength="4" />
+ </label>
+ <div class="dialog-actions">
+ <button type="submit" class="primary-btn" data-i18n="savePasswordBtn">Save Password</button>
+ </div>
+ </form>
+ </div>
+
+ <div class="dialog-actions">
+ <button type="button" id="profileCloseBtn" class="primary-btn" data-i18n="closeBtn">Close</button>
+ </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+
+

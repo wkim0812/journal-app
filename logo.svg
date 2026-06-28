@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="energyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a67c3d" />
+      <stop offset="55%" stop-color="#7a2e2e" />
+      <stop offset="100%" stop-color="#1f140d" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="98" fill="#fbf6ea" />
+
+  <!-- head silhouette, facing right -->
+  <path
+    d="M76 150
+       C 50 146, 34 122, 34 98
+       C 34 68, 58 44, 90 42
+       C 112 41, 130 52, 138 68
+       C 142 64, 150 62, 156 64
+       C 150 70, 147 76, 148 82
+       C 154 86, 158 92, 158 98
+       C 152 100, 146 100, 141 97
+       C 140 112, 132 126, 118 136
+       L 120 150
+       L 104 150
+       L 100 138
+       C 94 141, 86 144, 78 144
+       Z"
+    fill="#1f140d" />
+
+  <!-- energy flowing out from the mind, brass/maroon gradient curls -->
+  <path d="M96 70 C 112 60, 132 58, 148 44" stroke="url(#energyGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
+  <path d="M100 58 C 118 44, 140 38, 162 28" stroke="url(#energyGrad)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85" />
+  <path d="M92 82 C 112 78, 134 84, 152 74" stroke="url(#energyGrad)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7" />
+  <path d="M104 46 C 124 28, 150 20, 174 16" stroke="url(#energyGrad)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55" />
+
+  <circle cx="148" cy="44" r="4" fill="#a67c3d" />
+  <circle cx="162" cy="28" r="3" fill="#7a2e2e" />
+  <circle cx="174" cy="16" r="2.4" fill="#1f140d" />
+  <circle cx="152" cy="74" r="3" fill="#a67c3d" />
+
+  <circle cx="118" cy="88" r="3" fill="#fbf6ea" />
+</svg>
